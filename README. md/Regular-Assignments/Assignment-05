@@ -1,0 +1,11 @@
+# Program to check string characters
+
+import re
+
+s = input("Enter a string: ")
+
+if re.fullmatch("[a-zA-Z0-9]+", s):
+    print("String contains only alphabets and numbers")
+
+else:
+    print("String contains special characters")
