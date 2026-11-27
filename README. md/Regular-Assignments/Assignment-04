@@ -1,0 +1,51 @@
+# Program for addition of two matrices
+
+r = int(input("Enter number of rows: "))
+c = int(input("Enter number of columns: "))
+
+print("Enter first matrix:")
+A = []
+
+for i in range(r):
+    row = []
+    for j in range(c):
+        num = int(input("Enter element: "))
+        row.append(num)
+    A.append(row)
+
+print("Enter second matrix:")
+B = []
+
+for i in range(r):
+    row = []
+    for j in range(c):
+        num = int(input("Enter element: "))
+        row.append(num)
+    B.append(row)
+
+# Addition using lists
+
+result = []
+
+for i in range(r):
+    row = []
+    for j in range(c):
+        row.append(A[i][j] + B[i][j])
+    result.append(row)
+
+print("Addition using lists:")
+
+for row in result:
+    print(row)
+
+# Addition using NumPy
+
+import numpy as np
+
+arr1 = np.array(A)
+arr2 = np.array(B)
+
+sum_matrix = arr1 + arr2
+
+print("Addition using NumPy:")
+print(sum_matrix)
