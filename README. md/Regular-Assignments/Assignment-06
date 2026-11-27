@@ -1,0 +1,45 @@
+# Program for data preprocessing
+
+import pandas as pd
+
+data = {
+    "Name": ["Aarav", "Meera", "Kabir", "Sara", "Meera"],
+    "Marks": [85, 92, None, 76, 92],
+    "City": ["Pune", "Mumbai", "Pune", None, "Mumbai"]
+}
+
+df = pd.DataFrame(data)
+
+print("Original Dataset:")
+print(df)
+
+# Display first five records
+print("\nFirst five records:")
+print(df.head())
+
+# Display dataset information
+print("\nDataset Information:")
+df.info()
+
+# Display statistical information
+print("\nDataset Description:")
+print(df.describe(include="all"))
+
+# Fill missing marks with mean
+df["Marks"] = df["Marks"].fillna(df["Marks"].mean())
+
+# Fill missing city values
+df["City"] = df["City"].fillna("Unknown")
+
+# Remove duplicate records
+df = df.drop_duplicates()
+
+print("\nCleaned Dataset:")
+print(df)
+
+# Select students having marks above 80
+print("\nStudents scoring 80 or above:")
+
+result = df.loc[df["Marks"] >= 80]
+
+print(result)
