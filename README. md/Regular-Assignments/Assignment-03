@@ -1,0 +1,22 @@
+# Program to check right angled triangle
+
+def check_triangle(a, b, c):
+
+    sides = sorted([a, b, c])
+
+    if sides[0] > 0 and sides[1] > 0 and sides[2] > 0:
+        if sides[0]**2 + sides[1]**2 == sides[2]**2:
+            return True
+
+    return False
+
+
+x = float(input("Enter first side: "))
+y = float(input("Enter second side: "))
+z = float(input("Enter third side: "))
+
+if check_triangle(x, y, z):
+    print("It is a right angled triangle")
+
+else:
+    print("It is not a right angled triangle")
